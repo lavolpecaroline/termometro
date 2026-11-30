@@ -1,0 +1,1689 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termômetro de Risco Fiscal para clínicas de estética | EVOLUI BRASIL</title>
+<meta name="description" content="Em menos de 3 minutos, o Termômetro de Risco Fiscal mapeia onde o dinheiro está escapando da sua clínica de estética. Grátis, sem cadastro, resultado na hora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@500;700&display=swap">
+<script>
+  // Ativa as animações só para quem não pediu movimento reduzido no sistema
+  try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion"); } catch(e) {}
+</script>
+<style>
+/* ===== Tokens (identidade alinhada à Vietri: grafite, dourado e marfim) ===== */
+:root{
+  /* Fundo preto, como pedido; dourado e marfim da Vietri como cores de apoio */
+  --petroleo:#F5EEE4;      /* marfim: títulos */
+  --petroleo-2:#3A322B;    /* grafite quente: superfícies de destaque */
+  --tinta:#D8CFC3;         /* texto corrido */
+  --muted:#A1968A;
+  --esmeralda:#E39B2D;     /* dourado da CTA */
+  --esmeralda-esc:#D4861A;
+  --ouro:#E39B2D;
+  --ouro-texto:#EDB24C;    /* dourado legível sobre o preto */
+  --laranja:#E07A2E;
+  --critico:#D9533F;
+  --saudavel:#4FA36E;
+  --bg:#0A0A0A;
+  --papel:#141210;
+  --linha:#2A2521;
+  --linha-forte:#40382F;
+  --marfim:#F3ECE1;        /* papel claro: recibos e cartão de preço */
+  --grafite:#1A1410;       /* texto sobre dourado e sobre marfim */
+  --cta:linear-gradient(135deg, #F4B850 0%, #E08A1E 100%);
+  --cta-hover:linear-gradient(135deg, #EFAA38 0%, #D27A10 100%);
+
+  --f-display:"Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-serif:"Libre Baskerville", Georgia, serif;
+  --f-body:"Manrope", "Segoe UI", system-ui, sans-serif;
+
+  --wrap:1180px;
+  --gutter:clamp(16px, 4vw, 40px);
+  --r-pill:999px;
+  --r-painel:24px;
+  --r-ficha:8px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--tinta);
+  font-family:var(--f-body);font-size:1.0625rem;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%}
+p{margin:0 0 1em}
+h1,h2,h3{font-family:var(--f-display);color:var(--petroleo);margin:0;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:4px}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.measure{max-width:64ch}
+
+/* ===== Tipografia ===== */
+.t-h2{font-size:clamp(1.85rem, 3.4vw, 2.75rem);line-height:1.12;font-weight:800;letter-spacing:-.025em;max-width:24ch}
+.t-h3{font-size:1.3125rem;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.t-lead{font-size:1.1875rem;line-height:1.6;color:var(--tinta)}
+
+/* ===== Botões ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.65em;
+  font-family:var(--f-display);font-weight:700;font-size:1.0625rem;line-height:1.25;
+  text-decoration:none;text-align:left;
+  color:#fff;background:var(--esmeralda);
+  padding:1.05em 1.65em;border-radius:var(--r-pill);border:0;cursor:pointer;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 14px 28px -14px rgba(20,125,100,.75);
+  transition:background-color .2s ease, transform .2s ease;
+}
+.btn:hover{background:var(--esmeralda-esc)}
+.btn:active{transform:translateY(1px)}
+.btn svg{flex:none;width:22px;height:22px}
+.btn-sm{font-size:.9375rem;padding:.7em 1.15em}
+.btn-sm svg{width:18px;height:18px}
+.cta-block{margin-top:2.5rem}
+.cta-note{display:flex;gap:.5em;align-items:flex-start;margin:.9rem 0 0;font-size:.9375rem;color:var(--muted);max-width:46ch}
+.cta-note svg{flex:none;width:18px;height:18px;margin-top:.2em;color:var(--saudavel)}
+
+/* ===== Header ===== */
+.topbar{padding-block:20px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand-mark{width:30px;height:46px}
+.brand-name{font-family:var(--f-display);font-weight:800;font-size:1.375rem;letter-spacing:-.02em;color:var(--petroleo);line-height:1}
+.brand-name small{display:block;font-size:.6rem;letter-spacing:.42em;color:var(--muted);font-weight:800;margin-top:.3em}
+
+/* ===== Hero ===== */
+.hero{padding-block:clamp(1.5rem, 4vw, 3.5rem) clamp(4rem, 8vw, 6.5rem)}
+.hero-grid{
+  display:grid;gap:2.25rem clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  grid-template-areas:"title check" "sub check";
+  grid-template-rows:auto 1fr;
+  align-items:start;
+}
+.hero-title{
+  grid-area:title;
+  font-size:clamp(2rem, 4.1vw, 3.35rem);line-height:1.08;font-weight:800;letter-spacing:-.032em;
+  max-width:19ch;
+}
+.hero-title span{display:block;margin-top:.45em;font-weight:700;color:var(--petroleo-2)}
+.hero-sub{grid-area:sub}
+.hero-sub .t-lead{max-width:50ch}
+
+/* Ficha do check-up com termômetro */
+.checkup{
+  grid-area:check;
+  background:var(--papel);border-radius:var(--r-painel);
+  border:1px solid var(--linha);
+  box-shadow:0 30px 60px -36px rgba(11,37,58,.45);
+  padding:clamp(1.4rem, 3vw, 2rem);
+}
+.checkup-q{font-family:var(--f-display);font-weight:700;font-size:1.0625rem;line-height:1.4;color:var(--petroleo);margin:0 0 1.4rem}
+.checkup-body{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:1.25rem}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.check{
+  display:grid;grid-template-columns:26px minmax(0,1fr);gap:.85rem;align-items:start;
+  padding:.8rem .85rem;border-radius:12px;border:1px solid var(--linha);
+  cursor:pointer;font-size:.98rem;line-height:1.45;
+  transition:border-color .2s ease, background-color .2s ease;
+}
+.check:hover{border-color:var(--linha-forte)}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.check-box{
+  width:26px;height:26px;border-radius:7px;border:2px solid var(--linha-forte);background:#fff;
+  display:grid;place-items:center;transition:background-color .2s ease,border-color .2s ease;
+}
+.check-box svg{width:16px;height:16px;color:#fff;opacity:0;transform:scale(.6);transition:opacity .15s ease, transform .2s ease}
+.check input:checked ~ .check-box{background:var(--petroleo);border-color:var(--petroleo)}
+.check input:checked ~ .check-box svg{opacity:1;transform:none}
+.check:has(input:checked){background:#F4F7F9;border-color:var(--petroleo)}
+.check input:focus-visible ~ .check-box{outline:3px solid var(--ouro);outline-offset:2px}
+
+.thermo{display:flex;flex-direction:column;align-items:center;height:100%;min-height:240px}
+.thermo-tube{
+  position:relative;flex:1;width:18px;border-radius:var(--r-pill);
+  background:#E7ECEB;box-shadow:inset 0 2px 4px rgba(11,37,58,.12);
+  margin-bottom:-10px;z-index:1;overflow:hidden;
+}
+.thermo-mercury{
+  position:absolute;left:4px;right:4px;bottom:0;border-radius:var(--r-pill);
+  height:calc(var(--level, 0) * 25%);
+  background:var(--hot, var(--saudavel));
+  transition:height .7s cubic-bezier(.2,.8,.2,1), background-color .5s ease;
+}
+.thermo-ticks{position:absolute;inset:6% 0 8% auto;width:100%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.thermo-ticks i{display:block;height:2px;width:6px;margin-left:auto;background:rgba(11,37,58,.18)}
+.thermo-bulb{
+  width:44px;height:44px;border-radius:50%;flex:none;
+  background:var(--hot, var(--saudavel));
+  box-shadow:inset -5px -6px 0 rgba(0,0,0,.12), 0 0 0 6px #E7ECEB;
+  transition:background-color .5s ease;
+}
+.checkup-result{
+  margin:1.4rem 0 0;padding-top:1.1rem;border-top:1px dashed var(--linha-forte);
+  font-size:.98rem;line-height:1.5;color:var(--muted);
+}
+.checkup-result strong{font-family:var(--f-display);color:var(--petroleo)}
+.checkup[data-level="0"] .checkup-cta{display:none}
+.checkup-cta{margin-top:1rem}
+.checkup-cta .btn{width:100%}
+
+/* ===== Seções gerais ===== */
+.sec{padding-block:clamp(4rem, 9vw, 7rem)}
+.sec-white{background:var(--papel)}
+.sec-head{margin-bottom:clamp(2.25rem, 5vw, 3.5rem)}
+.sec-head p{margin-top:1.1rem;max-width:60ch;color:var(--muted);font-size:1.125rem}
+.closing{margin-top:clamp(3rem, 6vw, 4.5rem);max-width:62ch}
+.closing p{font-size:1.125rem}
+.closing p:first-child{font-family:var(--f-display);font-weight:700;color:var(--petroleo);font-size:1.3rem;line-height:1.4}
+
+/* ===== Mudanças ===== */
+.changes{display:grid}
+.change{
+  display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,.62fr);gap:1.25rem clamp(1.5rem,5vw,4rem);
+  padding-block:2.5rem;border-top:1px solid var(--linha);
+}
+.change:last-child{border-bottom:1px solid var(--linha)}
+.change-mark{
+  font-family:var(--f-display);font-weight:800;color:var(--petroleo);
+  font-size:clamp(2.1rem, 4.4vw, 3.6rem);line-height:.98;letter-spacing:-.04em;
+}
+.change-mark small{display:block;font-size:.95rem;letter-spacing:0;font-weight:600;color:var(--muted);margin-top:.9rem;line-height:1.4;max-width:22ch}
+.change-body{max-width:62ch}
+.change-body .t-h3{margin-bottom:1rem}
+.change-take{font-weight:600;color:var(--petroleo);padding-left:1rem;border-left:3px solid var(--ouro)}
+
+/* ===== Dores (comprovantes) ===== */
+.slips{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:2rem 1.75rem}
+.slip-wrap{filter:drop-shadow(0 10px 18px rgba(11,37,58,.09))}
+.slip{
+  --z:9px;
+  background:var(--papel);border-radius:var(--r-ficha) var(--r-ficha) 0 0;
+  padding:1.9rem 1.9rem calc(2rem + var(--z));height:100%;
+  -webkit-mask:conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
+          mask:conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
+}
+.slip-top{
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  font-size:.8125rem;color:var(--muted);padding-bottom:.9rem;margin-bottom:1.2rem;
+  border-bottom:1px dashed var(--linha-forte);
+}
+.slip .t-h3{margin-bottom:1rem}
+.slip p{font-size:1rem}
+.slip-punch{
+  font-family:var(--f-display);font-weight:700;color:var(--petroleo);
+  font-size:1.0625rem;line-height:1.45;margin:1.4rem 0 0;
+  padding-top:1.1rem;border-top:1px dashed var(--linha-forte);
+}
+
+/* ===== Como funciona ===== */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:2.5rem clamp(1.5rem,3vw,2.5rem);position:relative}
+.steps::before{
+  content:"";position:absolute;top:22px;left:22px;right:22px;height:2px;
+  background:linear-gradient(90deg, var(--petroleo-2), var(--ouro) 50%, var(--esmeralda));opacity:.35;
+}
+.step{position:relative}
+.step-node{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--f-display);font-weight:800;font-size:1.1rem;color:#fff;
+  margin-bottom:1.4rem;box-shadow:0 0 0 7px var(--bg);
+}
+.step:nth-child(1) .step-node{background:var(--petroleo-2);border-radius:10px;transform:rotate(45deg) scale(.86)}
+.step:nth-child(1) .step-node span{transform:rotate(-45deg)}
+.step:nth-child(2) .step-node{background:var(--ouro)}
+.step:nth-child(3) .step-node{background:var(--esmeralda)}
+.step-label{font-family:var(--f-display);font-weight:600;font-size:.9375rem;color:var(--muted);margin:0 0 .35rem}
+.step .t-h3{margin-bottom:1rem}
+.step p{font-size:1rem}
+.price-tag{
+  margin-top:1.4rem;padding:1.1rem 1.25rem;border-radius:14px;
+  background:var(--papel);border:1px solid var(--linha);
+  font-size:.98rem;line-height:1.5;
+}
+.price-tag strong{display:block;font-family:var(--f-display);font-size:1.75rem;font-weight:800;color:var(--petroleo);letter-spacing:-.02em;line-height:1.15}
+
+/* ===== Raio-X (seção escura) ===== */
+.sec-xray{
+  background:
+    radial-gradient(900px 520px at 85% -10%, rgba(80,170,200,.22), transparent 70%),
+    radial-gradient(700px 500px at -10% 110%, rgba(20,125,100,.25), transparent 70%),
+    var(--petroleo);
+  color:#D6E2EA;
+}
+.sec-xray h2,.sec-xray h3{color:#fff}
+.sec-xray .sec-head p{color:#A9BDCB}
+.xray-grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:0 clamp(2rem,5vw,4rem)}
+.xray-item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:1.2rem;padding-block:1.9rem;border-top:1px solid rgba(255,255,255,.12)}
+.xray-icon{
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+}
+.xray-item .t-h3{font-size:1.1875rem;margin-bottom:.6rem}
+.xray-item p{margin:0;font-size:1rem;color:#B9CAD6}
+.xray-after{margin-top:clamp(2.5rem,5vw,3.5rem);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2rem clamp(2rem,5vw,4rem);align-items:start}
+.xray-copy p{color:#D6E2EA}
+.profiles{display:grid;gap:.75rem;margin:1.5rem 0}
+.profile{padding:1rem 1.2rem;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:1rem;line-height:1.5}
+.profile strong{color:#fff;font-weight:600}
+.offer{
+  background:var(--papel);color:var(--tinta);border-radius:var(--r-painel);
+  padding:clamp(1.6rem,3vw,2.25rem);
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.6);
+}
+.offer-price{font-family:var(--f-display);font-weight:800;color:var(--petroleo);font-size:clamp(2.75rem,6vw,3.75rem);letter-spacing:-.045em;line-height:1}
+.offer-terms{font-family:var(--f-display);font-weight:700;color:var(--petroleo);font-size:1.25rem;margin:.6rem 0 .5rem}
+.offer-note{color:var(--muted);font-size:.9375rem;margin:0 0 1.5rem}
+.offer .btn{width:100%}
+
+/* ===== Objeção do contador ===== */
+.objection{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2rem clamp(2rem,6vw,5rem);align-items:start}
+.objection-quote{
+  font-family:var(--f-display);font-weight:800;color:var(--petroleo);
+  font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;letter-spacing:-.03em;margin:0;
+}
+.objection-quote::before{content:"\201C";display:block;font-size:2.2em;line-height:.6;color:var(--ouro);margin-bottom:.15em}
+.objection-answer{max-width:58ch}
+.objection-answer p:first-child{font-family:var(--f-display);font-weight:700;font-size:1.35rem;color:var(--petroleo);line-height:1.35}
+.objection-answer p:last-child{margin:1.5rem 0 0;padding:1.2rem 1.35rem;border-radius:14px;background:var(--bg);font-weight:500;color:var(--petroleo)}
+
+/* ===== Quem está por trás ===== */
+.pillar{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem clamp(2rem,5vw,4.5rem);align-items:center}
+.pillar + .pillar{margin-top:clamp(3.5rem,7vw,5rem)}
+.pillar-photo{
+  aspect-ratio:4/5;border-radius:var(--r-painel);overflow:hidden;margin:0;position:relative;
+  background:linear-gradient(160deg, var(--petroleo-2), var(--petroleo));
+  display:grid;place-items:center;color:#fff;
+}
+.pillar-photo img{width:100%;height:100%;object-fit:cover}
+.pillar-photo .ph{font-family:var(--f-display);font-weight:800;font-size:4rem;letter-spacing:-.04em;opacity:.9}
+.pillar-photo figcaption{
+  position:absolute;left:1rem;bottom:1rem;padding:.45rem .85rem;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.95);color:var(--petroleo);font-family:var(--f-display);font-weight:700;font-size:.9375rem;
+}
+.pillar-text .t-h3{margin-bottom:1rem;font-size:1.5rem}
+.pillar-text p{max-width:58ch}
+.laws{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:0}
+.law{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:.25rem 1.5rem;padding-block:1rem;border-top:1px solid var(--linha)}
+.law:last-child{border-bottom:1px solid var(--linha)}
+.law b{font-family:var(--f-display);font-weight:700;color:var(--petroleo)}
+.law span{color:var(--muted)}
+.seal{
+  margin-top:2rem;display:grid;grid-template-columns:56px minmax(0,1fr);gap:1.1rem;align-items:start;
+  padding:1.4rem 1.5rem;border-radius:18px;background:#EAF5F0;border:1px solid #BFE0D2;
+}
+.seal-badge{width:56px;height:56px;border-radius:50%;background:var(--saudavel);display:grid;place-items:center;color:#fff}
+.seal-badge svg{width:28px;height:28px}
+.seal strong{display:block;font-family:var(--f-display);font-weight:800;color:var(--saudavel);font-size:1.15rem;margin-bottom:.3rem}
+.seal p{margin:0;font-size:1rem}
+
+.testimonials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:4rem}
+.testimonial{background:var(--bg);border-radius:18px;padding:1.6rem;margin:0}
+.testimonial blockquote{margin:0 0 1rem;font-size:1.05rem}
+.testimonial figcaption{font-size:.9375rem;color:var(--muted)}
+
+/* ===== Fechamento ===== */
+.final-panel{
+  background:var(--papel);border-radius:clamp(20px,3vw,32px);border:1px solid var(--linha);
+  padding:clamp(1.75rem,5vw,4rem);
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2.5rem clamp(2rem,5vw,4.5rem);
+}
+.final-title{font-size:clamp(2rem,4vw,3rem);line-height:1.08;font-weight:800;letter-spacing:-.03em;margin-bottom:1.5rem;max-width:16ch}
+.final-copy p{font-size:1.125rem;max-width:52ch}
+.final-copy .final-either{font-family:var(--f-display);font-weight:700;color:var(--petroleo);font-size:1.25rem;margin-top:1.5rem}
+.receive{background:var(--bg);border-radius:20px;padding:1.6rem}
+.receive h3{font-size:1.125rem;margin-bottom:1rem}
+.receive ul{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;gap:.85rem}
+.receive li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:.6rem;font-size:1rem;line-height:1.45}
+.receive li span:first-child{font-size:1.2rem;line-height:1.2}
+.receive li b{font-weight:600;color:var(--petroleo)}
+.receive .btn{width:100%}
+
+.urgency{
+  margin-top:clamp(2.5rem,5vw,3.5rem);
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.25rem;align-items:start;
+  padding:1.5rem 1.6rem;border-radius:18px;background:var(--petroleo);color:#D6E2EA;
+}
+.urgency-icon{width:48px;height:48px;border-radius:12px;background:rgba(217,119,6,.18);display:grid;place-items:center;color:#F4A340}
+.urgency-icon svg{width:26px;height:26px}
+.urgency p{margin:0}
+.urgency p:first-child{font-family:var(--f-display);font-weight:800;color:#fff;font-size:1.2rem;margin-bottom:.35rem}
+
+.guarantee{
+  margin-top:1.25rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.25rem;align-items:center;
+  padding:1.5rem 1.6rem;border-radius:18px;border:1px solid var(--linha);background:var(--papel);
+}
+.guarantee-stamp{
+  width:76px;height:76px;border-radius:50%;display:grid;place-items:center;text-align:center;
+  border:2px dashed var(--esmeralda);color:var(--esmeralda);
+  font-family:var(--f-display);font-weight:800;line-height:1;font-size:1.6rem;
+}
+.guarantee-stamp small{display:block;font-size:.7rem;font-weight:700;margin-top:.15rem}
+.guarantee p{margin:0}
+.guarantee strong{font-family:var(--f-display);color:var(--petroleo)}
+
+.last-word{padding-block:clamp(4rem,9vw,6.5rem) clamp(5rem,10vw,7rem);text-align:center}
+.last-word h2{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1;font-weight:800;letter-spacing:-.045em;margin-inline:auto;max-width:none}
+.last-word p{font-size:clamp(1.15rem,2vw,1.4rem);color:var(--muted);margin:1.25rem auto 2.25rem;max-width:40ch}
+
+.footer{border-top:1px solid var(--linha);padding-block:2rem 6rem;font-size:.875rem;color:var(--muted)}
+.footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* ===== CTA fixo no celular ===== */
+.sticky-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(243,246,245,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--linha);
+  transform:translateY(110%);transition:transform .3s ease;display:none;
+}
+.sticky-cta.is-visible{transform:none}
+.sticky-cta .btn{width:100%;font-size:1rem;padding:.9em 1.2em}
+
+/* ===== Responsivo ===== */
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "check" "sub";grid-template-rows:none}
+  .sec-head-split{grid-template-columns:minmax(0,1fr)}
+  .hero-title{max-width:22ch}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps::before{top:22px;bottom:22px;left:22px;right:auto;width:2px;height:auto;background:linear-gradient(180deg, var(--petroleo-2), var(--ouro) 50%, var(--esmeralda))}
+  .step{padding-left:72px}
+  .step-node{position:absolute;left:0;top:0}
+  .xray-after,.objection,.pillar,.final-panel{grid-template-columns:minmax(0,1fr)}
+  .pillar-photo{max-width:420px}
+  .testimonials{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 760px){
+  body{font-size:1rem}
+  .topbar .btn{display:none}
+  .change{grid-template-columns:minmax(0,1fr);padding-block:2rem}
+  .slips,.xray-grid{grid-template-columns:minmax(0,1fr)}
+  .slip{padding-inline:1.4rem}
+  .law{grid-template-columns:minmax(0,1fr)}
+  .sticky-cta{display:block}
+  .btn{width:100%}
+  .checkup-body{grid-template-columns:minmax(0,1fr) 40px;gap:.85rem}
+  .thermo-bulb{width:36px;height:36px}
+  .thermo-tube{width:14px}
+  .thermo-mercury{left:3px;right:3px}
+}
+
+/* ===== Motion ===== */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:none}35%{transform:translateY(-3px) rotate(-10deg)}70%{transform:translateY(1px) rotate(5deg)}}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:none}}
+@keyframes breathe{
+  0%,100%{box-shadow:inset -5px -6px 0 rgba(0,0,0,.12), 0 0 0 6px #E7ECEB, 0 0 0 6px rgba(21,128,61,0)}
+  50%{box-shadow:inset -5px -6px 0 rgba(0,0,0,.12), 0 0 0 6px #E7ECEB, 0 0 0 16px rgba(21,128,61,.14)}
+}
+@keyframes scan{
+  0%{transform:translateY(-220px);opacity:1}
+  85%{opacity:1}
+  100%{transform:translateY(var(--scan-h, 1600px));opacity:0}
+}
+
+/* Botões: leve elevação e o ícone do termômetro balança no hover */
+.btn{transition:background-color .2s ease, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 20px 34px -14px rgba(20,125,100,.85)}
+html.motion .btn:hover svg{animation:bob .6s ease}
+
+/* Check-up do hero */
+html.motion .check input:checked ~ .check-box{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+html.motion .checkup[data-level="0"] .thermo-bulb{animation:breathe 2.8s ease-in-out 2.6s infinite}
+html.motion .checkup-cta{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+
+/* Entrada do hero */
+html.motion .hero-title,
+html.motion .hero-title span,
+html.motion .checkup,
+html.motion .hero-sub{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+html.motion .hero-title span{animation-delay:.15s}
+html.motion .checkup{animation-delay:.3s}
+html.motion .hero-sub{animation-delay:.45s}
+
+/* Revelação ao rolar */
+html.motion .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d, 0s)}
+html.motion .rv.in{opacity:1;transform:none}
+
+/* Comprovantes sobem um pouco no hover */
+.slip{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.slip-wrap:hover .slip{transform:translateY(-5px)}
+
+/* Linha do passo a passo se desenha */
+html.motion .steps::before{transform:scaleX(0);transform-origin:left center;transition:transform 1.6s cubic-bezier(.6,0,.2,1) .25s}
+html.motion .steps.in::before{transform:none}
+@media (max-width: 960px){
+  html.motion .steps::before{transform:scaleY(0);transform-origin:center top}
+  html.motion .steps.in::before{transform:none}
+}
+
+/* Raio-X: uma faixa de luz varre a seção uma vez */
+.sec-xray{position:relative;overflow:hidden}
+html.motion .sec-xray::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:200px;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg, transparent, rgba(140,210,240,.07) 40%, rgba(180,230,250,.16) 50%, rgba(140,210,240,.07) 60%, transparent);
+  transform:translateY(-220px);opacity:0;
+}
+html.motion .sec-xray.in::after{animation:scan 3.4s cubic-bezier(.45,0,.25,1) .3s forwards}
+
+/* Selo de garantia carimba */
+html.motion .guarantee .guarantee-stamp{opacity:0;transform:scale(1.5) rotate(-28deg);transition:transform .6s cubic-bezier(.3,1.5,.5,1) .4s, opacity .25s ease .4s}
+html.motion .guarantee.in .guarantee-stamp{opacity:1;transform:none}
+
+/* ===== Ajustes: explicação do Termômetro no topo ===== */
+.hero-intro{
+  grid-area:intro;margin:0;max-width:62ch;
+  display:grid;grid-template-columns:40px minmax(0,1fr);gap:.9rem;align-items:start;
+  padding:1rem 1.15rem;border-radius:16px;background:var(--papel);border:1px solid var(--linha);
+  font-size:.98rem;line-height:1.55;color:var(--tinta);
+}
+.hero-intro strong{display:block;font-family:var(--f-display);color:var(--petroleo);font-size:1.02rem;margin-bottom:.2rem}
+.hero-intro-icon{width:40px;height:40px;border-radius:12px;background:#E3F1EC;color:var(--esmeralda);display:grid;place-items:center}
+.hero-intro-icon svg{width:22px;height:22px}
+html.motion .hero-intro{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+html.motion .hero-title{animation-delay:.1s}
+html.motion .hero-title span{animation-delay:.25s}
+
+/* Cores-chave que ligam o gráfico do caixa aos cards */
+.k1{--k:var(--ouro)}
+.k2{--k:var(--laranja)}
+.k3{--k:var(--critico)}
+.k4{--k:#1E748B}
+.key{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none;background:var(--k)}
+.change-mark small .key{margin-right:.45rem;vertical-align:1px}
+
+/* ===== Seção 2: o caixa sendo consumido ===== */
+.sec-head-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:2.5rem clamp(2rem,5vw,4.5rem);align-items:center}
+.drain{margin:0;padding:1.5rem;border-radius:20px;background:var(--bg);border:1px solid var(--linha)}
+.drain-row + .drain-row{margin-top:1.1rem}
+.drain-label{display:block;font-family:var(--f-display);font-weight:600;font-size:.875rem;color:var(--muted);margin-bottom:.45rem}
+.drain-bar{display:flex;height:44px;border-radius:12px;overflow:hidden;background:#E3E9E8}
+.drain-bar-full{background:var(--petroleo)}
+.drain-keep{flex:1 1 auto;background:var(--saudavel)}
+.drain-seg{
+  flex:0 0 17%;background-color:var(--k);
+  background-image:repeating-linear-gradient(-45deg, rgba(255,255,255,.2) 0 6px, transparent 6px 12px);
+  background-size:17px 17px;
+  transition:flex-basis .9s cubic-bezier(.2,.8,.2,1);
+}
+.drain-legend{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-size:.875rem;line-height:1.4}
+.drain-legend li{display:flex;align-items:center;gap:.5rem;transition:opacity .5s ease}
+@keyframes leak{to{background-position:17px 0}}
+html.motion .drain-seg{animation:leak 1.4s linear infinite}
+html.motion .drain:not(.in) .drain-seg{flex-basis:0}
+html.motion .drain:not(.in) .drain-legend li{opacity:0}
+html.motion .drain .k1{transition-delay:.35s}
+html.motion .drain .k2{transition-delay:1.05s}
+html.motion .drain .k3{transition-delay:1.75s}
+html.motion .drain-legend li:nth-child(1){transition-delay:.35s}
+html.motion .drain-legend li:nth-child(2){transition-delay:1.05s}
+html.motion .drain-legend li:nth-child(3){transition-delay:1.75s}
+
+/* ===== Destaque do fechamento das dores ===== */
+.closing-spot{max-width:none;position:relative;padding-left:clamp(1.1rem,2.5vw,1.75rem)}
+.closing-spot::before{content:"";position:absolute;left:0;top:.2rem;bottom:.2rem;width:4px;border-radius:4px;background:linear-gradient(180deg, var(--ouro), var(--critico));transform-origin:top}
+.closing-spot p:first-child{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.3;letter-spacing:-.015em;max-width:34ch;margin-bottom:1.1rem}
+.closing-spot p{max-width:60ch}
+.hl{color:inherit;padding:0 .06em;background:linear-gradient(rgba(217,119,6,.26),rgba(217,119,6,.26)) no-repeat 0 88% / 100% 40%}
+html.motion .hl{transition:background-size 1.2s cubic-bezier(.6,0,.2,1) .55s}
+html.motion .hl-2{transition-duration:1.8s;transition-delay:1.6s}
+html.motion .closing-spot:not(.in) .hl{background-size:0% 40%}
+html.motion .closing-spot::before{transition:transform 1s cubic-bezier(.6,0,.2,1) .2s}
+html.motion .closing-spot:not(.in)::before{transform:scaleY(0)}
+
+/* ===== Urgência ===== */
+.urgency p.urgency-title{font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.3;margin-bottom:.9rem}
+.urgency-list{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 1.75rem}
+.urgency-list li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:.7rem;align-items:start;font-size:.98rem;line-height:1.5;transition:opacity .5s ease, transform .5s ease}
+.urgency-list .key{margin-top:.5em}
+.urgency-list b{color:#fff;font-weight:600}
+.urgency p.urgency-end{color:#A9BDCB;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.12)}
+html.motion .urgency:not(.in) .urgency-list li{opacity:0;transform:translateX(-10px)}
+html.motion .urgency-list li:nth-child(1){transition-delay:.3s}
+html.motion .urgency-list li:nth-child(2){transition-delay:.45s}
+html.motion .urgency-list li:nth-child(3){transition-delay:.6s}
+html.motion .urgency-list li:nth-child(4){transition-delay:.75s}
+
+@media (max-width: 960px){
+  .sec-head-split{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 760px){
+  .urgency{grid-template-columns:minmax(0,1fr)}
+  .urgency-list{grid-template-columns:minmax(0,1fr)}
+  .drain{padding:1.1rem}
+}
+
+/* =====================================================================
+   Identidade visual alinhada à Vietri
+   Grafite + dourado em degradê + marfim, títulos em serifa Bodoni
+   ===================================================================== */
+
+/* Títulos em serifa, interface e texto em Manrope */
+h1,h2,.change-mark,.offer-price,.price-tag strong,.final-title,.last-word h2,.objection-quote,.guarantee-stamp{font-family:var(--f-serif)}
+.hero-title{font-weight:600;letter-spacing:-.015em;line-height:1.06}
+.hero-title span{font-style:italic;font-weight:500;color:var(--petroleo-2)}
+.t-h2{font-weight:600;letter-spacing:-.012em;line-height:1.1}
+.change-mark{font-weight:600;letter-spacing:-.02em}
+.change-mark small{font-family:var(--f-body)}
+.objection-quote{font-weight:600;letter-spacing:-.015em}
+.offer-price,.price-tag strong{font-weight:600;letter-spacing:-.02em}
+.final-title{font-weight:600;letter-spacing:-.015em}
+.last-word h2{font-weight:600;letter-spacing:-.02em}
+.t-h3{font-weight:700;letter-spacing:-.015em}
+.guarantee-stamp{font-weight:700}
+
+/* Cabeçalho: EVOLUI à esquerda, "Uma iniciativa" Grupo CIK + Vietri à direita */
+.topbar{padding-block:22px 10px}
+.brand-mark{width:32px;height:48px}
+.brand-name{font-size:1.5rem;letter-spacing:.01em;color:var(--petroleo)}
+.brand-name small{letter-spacing:.5em;color:var(--ouro-texto)}
+.partners{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;opacity:.9}
+.partners-label{font-size:.75rem;color:var(--muted);letter-spacing:.02em}
+.partners-logos{display:flex;align-items:center;gap:.7rem}
+.partners-plus{font-size:.9rem;color:var(--linha-forte);font-weight:600}
+.logo-cik{font-family:var(--f-display);font-weight:800;font-size:.95rem;color:var(--petroleo);letter-spacing:.06em;white-space:nowrap}
+.logo-cik span{font-weight:500;letter-spacing:.16em;font-size:.8em}
+.logo-vietri{display:flex;align-items:center;gap:.35rem}
+.logo-vietri svg{width:16px;height:19px}
+.logo-vietri span{font-family:var(--f-display);font-weight:500;font-size:.9rem;letter-spacing:.32em;color:var(--petroleo)}
+
+/* Explicação do Termômetro, agora abaixo do texto da headline */
+.hero-intro{margin-top:1.6rem;background:var(--papel);border-color:var(--linha)}
+.hero-intro-icon{background:#FBEBCF;color:var(--ouro-texto)}
+
+/* Botões dourados com texto grafite (contraste alto) */
+.btn{color:var(--petroleo);background:var(--cta);box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 14px 28px -14px rgba(200,110,15,.75)}
+.btn:hover{background:var(--cta-hover);box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 20px 34px -14px rgba(200,110,15,.85)}
+:focus-visible{outline-color:var(--petroleo)}
+.sec-xray :focus-visible,.urgency :focus-visible{outline-color:#F4B850}
+
+/* Check-up */
+.checkup{box-shadow:0 30px 60px -36px rgba(38,32,27,.45)}
+.check:has(input:checked){background:#FBF4E8}
+.thermo-tube{background:#EEE6DA;box-shadow:inset 0 2px 4px rgba(38,32,27,.12)}
+.thermo-ticks i{background:rgba(38,32,27,.18)}
+.thermo-bulb{box-shadow:inset -5px -6px 0 rgba(0,0,0,.12), 0 0 0 6px #EEE6DA}
+@keyframes breathe{
+  0%,100%{box-shadow:inset -5px -6px 0 rgba(0,0,0,.12), 0 0 0 6px #EEE6DA, 0 0 0 6px rgba(62,138,87,0)}
+  50%{box-shadow:inset -5px -6px 0 rgba(0,0,0,.12), 0 0 0 6px #EEE6DA, 0 0 0 16px rgba(62,138,87,.14)}
+}
+
+/* Comprovantes, passos e gráfico */
+.slip-wrap{filter:drop-shadow(0 10px 18px rgba(38,32,27,.08))}
+.step:nth-child(3) .step-node{background:var(--saudavel)}
+.steps::before{background:linear-gradient(90deg, var(--petroleo), var(--ouro) 50%, var(--saudavel))}
+@media (max-width: 960px){
+  .steps::before{background:linear-gradient(180deg, var(--petroleo), var(--ouro) 50%, var(--saudavel))}
+}
+.drain-bar{background:#ECE3D6}
+.drain-bar.drain-bar-full{background:var(--petroleo)}
+.k4{--k:#8C7B69}
+.change-take{color:var(--petroleo)}
+
+/* Seções escuras em grafite com brilho dourado */
+.sec-xray{
+  background:
+    radial-gradient(900px 520px at 85% -10%, rgba(240,170,70,.20), transparent 70%),
+    radial-gradient(700px 500px at -10% 110%, rgba(200,110,20,.18), transparent 70%),
+    var(--petroleo);
+  color:#EDE4D8;
+}
+.sec-xray .sec-head p{color:#C7B9A8}
+.xray-item p{color:#D2C5B5}
+.xray-copy p{color:#EDE4D8}
+.xray-icon{background:rgba(244,184,80,.08);border-color:rgba(244,184,80,.22)}
+html.motion .sec-xray::after{background:linear-gradient(180deg, transparent, rgba(244,184,80,.06) 40%, rgba(250,210,140,.14) 50%, rgba(244,184,80,.06) 60%, transparent)}
+.urgency{color:#EDE4D8}
+.urgency p.urgency-end{color:#C7B9A8}
+.urgency-icon{background:rgba(244,184,80,.14);color:#F4B850}
+
+/* Selos */
+.seal{background:#EEF4EC;border-color:#CFE2D2}
+.guarantee-stamp{border-color:var(--ouro);color:var(--ouro-texto)}
+.pillar-photo{background:linear-gradient(160deg, #3A3029, var(--petroleo))}
+.pillar-photo .ph{color:#F4B850}
+.sticky-cta{background:rgba(246,241,233,.94)}
+
+@media (max-width: 760px){
+  .topbar .wrap{align-items:center}
+  .brand-mark{width:26px;height:40px}
+  .brand-name{font-size:1.2rem}
+  .partners-label{font-size:.6875rem}
+  .partners-logos{gap:.45rem}
+  .logo-cik{font-size:.8rem}
+  .logo-vietri span{font-size:.75rem;letter-spacing:.22em}
+}
+
+/* =====================================================================
+   Revisão frontend-design
+   ===================================================================== */
+
+/* Headline: a segunda frase muda só pelo itálico, sem trocar de cor */
+.hero-title span{color:var(--petroleo)}
+
+/* Ícones de traço no lugar dos emojis */
+.xray-icon svg{width:24px;height:24px;color:#F4B850}
+.receive li{grid-template-columns:22px minmax(0,1fr);gap:.75rem}
+.receive li svg{width:20px;height:20px;margin-top:.15em;color:var(--ouro-texto)}
+
+/* Comprovantes sem rótulo: o título abre o recibo */
+.slip{padding-top:2rem}
+
+/* Cada bloco com uma forma que diz o que ele é */
+/* Explicação: nota de rodapé do hero, sem caixa */
+.hero-intro{background:none;border:0;border-radius:0;padding:1.1rem 0 0;border-top:1px solid var(--linha)}
+/* Perfis no Raio-X: linhas com fio dourado, não caixas */
+.profile{background:none;border:0;border-radius:0;border-left:2px solid #F4B850;padding:.2rem 0 .2rem 1rem}
+.profiles{gap:1rem}
+/* Garantia: linha de compromisso, não card */
+.guarantee{background:none;border:0;border-radius:0;border-bottom:1px solid var(--linha);padding:1.75rem 0}
+/* "O que você recebe" continua sendo o único painel do fechamento */
+
+/* Escala tipográfica única: razão 1,25 (terça maior) a partir do texto */
+:root{
+  --base:1.0625rem;
+  --s-1:calc(var(--base) / 1.25);
+  --s0:var(--base);
+  --s1:calc(var(--base) * 1.25);
+  --s2:calc(var(--base) * 1.5625);
+  --s3:calc(var(--base) * 1.953);
+  --s4:calc(var(--base) * 2.441);
+  --s5:calc(var(--base) * 3.052);
+  --s6:calc(var(--base) * 3.815);
+}
+body{font-size:var(--s0)}
+.hero-title{font-size:clamp(var(--s3), 4.1vw, var(--s5))}
+.t-h2{font-size:clamp(var(--s2), 3.4vw, var(--s4))}
+.change-mark{font-size:clamp(var(--s3), 4.4vw, var(--s5))}
+.last-word h2{font-size:clamp(var(--s4), 6vw, var(--s6))}
+.objection-quote,.final-title{font-size:clamp(var(--s3), 4vw, var(--s4))}
+.offer-price{font-size:clamp(var(--s4), 6vw, var(--s5))}
+.price-tag strong{font-size:var(--s2)}
+
+.t-h3,.xray-item .t-h3,.step .t-h3,.slip .t-h3{font-size:var(--s1)}
+.pillar-text .t-h3,.pillar .t-h3{font-size:var(--s2)}
+.t-lead,.closing p:first-child,.objection-answer p:first-child,.offer-terms,.final-copy .final-either,.urgency p.urgency-title,.seal strong{font-size:var(--s1)}
+.closing-spot p:first-child{font-size:clamp(var(--s1), 2.6vw, var(--s2))}
+.brand-name{font-size:var(--s1)}
+
+.checkup-q,.check,.checkup-result,.hero-intro,.closing p,.sec-head p,.slip p,.slip-punch,.step p,.xray-item p,.profile,.seal p,.receive li,.receive h3,
+.urgency-list li,.final-copy p,.testimonial blockquote,.price-tag,.btn{font-size:var(--s0)}
+
+.change-mark small,.step-label,.cta-note,.drain-label,.drain-legend,.offer-note,.footer,.testimonial figcaption{font-size:var(--s-1)}
+
+@media (max-width: 760px){
+  :root{--base:1rem}
+  .sticky-cta .btn{font-size:var(--s0)}
+}
+
+/* =====================================================================
+   Fundo preto + logos oficiais EVOLUI BRASIL e Grupo CIK
+   ===================================================================== */
+:root{color-scheme:dark}
+::selection{background:rgba(227,155,45,.35);color:#fff}
+
+/* Logo EVOLUI BRASIL (horizontal compacta) */
+.evolui{gap:.7rem;align-items:center}
+.evolui-bars{display:flex;align-items:flex-end;gap:4px;height:42px}
+.evolui-bars i{display:block;width:9px;border-radius:2px}
+.evolui-bars i:nth-child(1){height:42%;background:#2A4A8C}
+.evolui-bars i:nth-child(2){height:70%;background:#1FC8B8}
+.evolui-bars i:nth-child(3){height:100%;background:#E3B341}
+.evolui-word{display:flex;flex-direction:column;gap:.35rem}
+.evolui-name{font-family:"Libre Baskerville", Georgia, serif;font-weight:700;font-size:1.7rem;line-height:.9;color:#fff;letter-spacing:.01em}
+.evolui-sub{display:flex;align-items:center;gap:.55rem;font-family:"Poppins", sans-serif;font-weight:700;font-size:.6rem;letter-spacing:.42em;margin-right:-.42em;color:#1FC8B8;line-height:1}
+.evolui-sub i{flex:1;height:2px;border-radius:1px;background:#E3B341}
+
+/* Logo Grupo CIK (pequena, ao lado da Vietri) */
+.logo-cik{display:inline-flex;flex-direction:column;align-items:center;gap:.18rem;line-height:1;letter-spacing:0}
+.logo-cik .cik-grupo{display:flex;align-items:center;gap:.3rem;font-family:"Poppins", sans-serif;font-weight:500;font-size:.5rem;letter-spacing:.34em;margin-right:-.34em;color:#fff}
+.logo-cik .cik-grupo::before,.logo-cik .cik-grupo::after{content:"";width:9px;height:1px;background:#E3B341;opacity:.8}
+.logo-cik .cik-name{font-family:"Libre Baskerville", Georgia, serif;font-weight:700;font-size:1.15rem;letter-spacing:.05em;color:#E3B341}
+.partners-plus{color:var(--muted)}
+.logo-vietri span{color:#F5EEE4}
+
+/* Botões e foco sobre o preto */
+.btn{color:var(--grafite);box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 16px 34px -16px rgba(227,155,45,.7)}
+.btn:hover{box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 22px 40px -16px rgba(227,155,45,.85)}
+:focus-visible{outline-color:#F4B850}
+
+/* Ritmo das seções: preto puro e preto levemente aquecido */
+.sec-white{background:#110F0D}
+.hero{background:radial-gradient(900px 600px at 85% 10%, rgba(227,155,45,.10), transparent 65%)}
+
+/* Check-up */
+.checkup{border-color:var(--linha);box-shadow:0 40px 90px -50px rgba(227,155,45,.35)}
+.check-box{background:transparent;border-color:#5A5149}
+.check input:checked ~ .check-box{background:var(--ouro);border-color:var(--ouro)}
+.check-box svg{color:var(--grafite)}
+.check:has(input:checked){background:rgba(227,155,45,.08);border-color:var(--ouro)}
+.thermo-tube{background:#26211D;box-shadow:inset 0 2px 5px rgba(0,0,0,.6)}
+.thermo-ticks i{background:rgba(255,255,255,.16)}
+.thermo-bulb{box-shadow:inset -5px -6px 0 rgba(0,0,0,.2), 0 0 0 6px #26211D}
+@keyframes breathe{
+  0%,100%{box-shadow:inset -5px -6px 0 rgba(0,0,0,.2), 0 0 0 6px #26211D, 0 0 0 6px rgba(79,163,110,0)}
+  50%{box-shadow:inset -5px -6px 0 rgba(0,0,0,.2), 0 0 0 6px #26211D, 0 0 0 16px rgba(79,163,110,.18)}
+}
+.hero-intro-icon{background:rgba(227,155,45,.12)}
+
+/* Gráfico do caixa */
+.drain{background:#181512}
+.drain-bar{background:#26211D}
+.drain-bar.drain-bar-full{background:#D8CFC3}
+
+/* Recibos em papel marfim sobre o preto */
+.slip-wrap{filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.slip{background:var(--marfim);color:#3A322B}
+.slip .t-h3,.slip .slip-punch{color:var(--grafite)}
+.slip .slip-punch{border-top-color:#D5C7B5}
+
+/* Passo a passo */
+.step:nth-child(1) .step-node{background:#4A4038}
+.steps::before{background:linear-gradient(90deg, #6B6158, var(--ouro) 50%, var(--saudavel))}
+@media (max-width: 960px){
+  .steps::before{background:linear-gradient(180deg, #6B6158, var(--ouro) 50%, var(--saudavel))}
+}
+
+/* Objeção */
+.objection-answer p:last-child{background:#1B1815;color:var(--petroleo)}
+
+/* Raio-X: preto aquecido com brilho dourado; cartão de preço em marfim */
+.sec-xray{
+  background:
+    radial-gradient(900px 520px at 85% -10%, rgba(240,170,70,.16), transparent 70%),
+    radial-gradient(700px 500px at -10% 110%, rgba(200,110,20,.12), transparent 70%),
+    #15120F;
+  border-block:1px solid var(--linha);
+}
+.offer{background:var(--marfim);color:#3A322B}
+.offer-price,.offer-terms{color:var(--grafite)}
+.offer .offer-note{color:#6F655B}
+
+/* Quem está por trás */
+.pillar-photo{background:linear-gradient(160deg, #2A241F, #12100E);border:1px solid var(--linha)}
+.pillar-photo figcaption{color:var(--grafite)}
+.seal{background:rgba(79,163,110,.08);border-color:rgba(79,163,110,.35)}
+.seal strong{color:#6CC08A}
+
+/* Fechamento */
+.receive{background:#1D1A16;border:1px solid var(--linha)}
+.urgency{
+  background:linear-gradient(135deg, rgba(244,184,80,.10), rgba(224,138,30,.03)), #15120F;
+  border:1px solid rgba(244,184,80,.25);
+}
+.hl{background-image:linear-gradient(rgba(227,155,45,.34),rgba(227,155,45,.34))}
+.sticky-cta{background:rgba(10,10,10,.92);border-top-color:var(--linha)}
+
+@media (max-width: 760px){
+  .evolui-bars{height:34px;gap:3px}
+  .evolui-bars i{width:7px}
+  .evolui-name{font-size:1.3rem}
+  .evolui-sub{font-size:.5rem}
+  .logo-cik .cik-name{font-size:.85rem}
+  .logo-cik .cik-grupo{font-size:.36rem}
+}
+
+/* =====================================================================
+   Topo: título + ilustração da maquininha; check-up logo abaixo
+   ===================================================================== */
+.hero{padding-bottom:clamp(3rem, 6vw, 5rem);overflow:hidden}
+.hero-grid{
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  grid-template-areas:"title visual" "sub visual";
+  grid-template-rows:auto 1fr;
+}
+.sec-checkup{padding-block:0 clamp(4rem, 8vw, 6.5rem)}
+.sec-checkup .checkup{max-width:780px;margin-inline:auto}
+
+/* Maquininha (tudo em em: escala junto com o tamanho da tela) */
+.pos{grid-area:visual;align-self:start;justify-self:center;margin:0;position:relative;display:flex;flex-direction:column;align-items:center;font-size:clamp(13px, 1.7vw, 20px)}
+.pos::before{content:"";position:absolute;inset:-12% -18% 4%;background:radial-gradient(closest-side, rgba(227,155,45,.30), rgba(227,155,45,.08) 55%, transparent 75%);pointer-events:none}
+.pos-stage{position:relative;width:22em;height:35em;transform:rotate(-5deg)}
+
+.pos-device{
+  position:absolute;left:2.5em;bottom:0;z-index:2;width:17em;height:22em;
+  padding:2.6em 1.5em 1.5em;border-radius:2.2em 2.2em 2.6em 2.6em;
+  background:linear-gradient(160deg, #34302B 0%, #1A1714 45%, #0E0C0A 100%);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 2.5em 4em -1.5em rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.pos-slot{position:absolute;top:1.1em;left:2em;right:2em;height:.5em;border-radius:.3em;background:#050505;box-shadow:inset 0 1px 2px rgba(0,0,0,.9)}
+.pos-screen{
+  height:7.5em;border-radius:1em;padding:1.1em 1.2em;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(180deg, #151D1A, #0B100E);border:1px solid rgba(255,255,255,.06);
+  box-shadow:inset 0 0 2em rgba(79,163,110,.10);
+}
+.pos-ok{display:flex;align-items:center;gap:.5em;font-family:var(--f-body);font-size:.8em;font-weight:600;color:#8FD3A6}
+.pos-ok i{width:.6em;height:.6em;border-radius:50%;background:#4FA36E;box-shadow:0 0 .6em #4FA36E}
+.pos-screen strong{font-family:var(--f-serif);font-weight:600;font-size:1.75em;line-height:1;white-space:nowrap;color:#F5EEE4}
+.pos-keys{display:grid;grid-template-columns:repeat(3, 1fr);gap:.6em;margin-top:1.2em}
+.pos-keys i{display:block;height:1.9em;border-radius:.6em;background:linear-gradient(180deg, #2A2622, #1D1A17);border:1px solid rgba(255,255,255,.05)}
+.pos-keys .k-red{background:#8E2F24}
+.pos-keys .k-green{background:#2F7A4C}
+
+/* Comprovante saindo da maquininha */
+.pos-receipt{
+  position:absolute;bottom:25.5em;left:3.5em;z-index:1;width:19em;
+  font-size:.8em;font-family:ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  background:var(--marfim);color:#2F2924;
+  padding:2em 1.4em 2em;
+  -webkit-mask:conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 1.2em 100%;
+          mask:conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 1.2em 100%;
+}
+.r-head{margin:0 0 1em;padding-bottom:.8em;border-bottom:1px dashed #BFB2A0;text-align:center;font-weight:700;font-size:.9em;letter-spacing:.06em}
+.r-row{display:flex;justify-content:space-between;gap:1em;margin:.5em 0;font-size:.86em;white-space:nowrap}
+.r-tax{color:#B53A2A;font-weight:700}
+.r-total{margin-top:.8em;padding-top:.7em;border-top:1px dashed #BFB2A0;font-weight:700;color:#1A1410}
+.r-blur{filter:blur(4px);font-weight:700;user-select:none}
+.r-foot{margin:1.2em 0 0;text-align:center;font-size:.78em;color:#7A6E60}
+.r-stamp{
+  position:absolute;right:1em;top:6.4em;transform:rotate(-14deg);
+  padding:.15em .55em;border:.18em solid rgba(181,58,42,.9);border-radius:.3em;
+  font-family:var(--f-display);font-weight:800;font-size:1.3em;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(181,58,42,.92);
+}
+.pos figcaption{position:relative;margin-top:1.6em;max-width:30ch;text-align:center;font-size:var(--s-1);color:var(--muted)}
+
+/* Animação: o comprovante é impresso e o carimbo cai por cima */
+@keyframes print{from{transform:translateY(18em)}to{transform:none}}
+@keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(1.8)}to{opacity:1;transform:rotate(-14deg) scale(1)}}
+html.motion .pos-receipt{animation:print 1.8s cubic-bezier(.3,.7,.2,1) .6s both}
+html.motion .r-stamp{animation:stamp .45s cubic-bezier(.3,1.5,.5,1) 2.5s both}
+html.motion .pos{animation:rise .9s cubic-bezier(.2,.8,.2,1) .2s both}
+
+/* Web (tablet deitado e computador): imagem sempre ao lado do título */
+@media (min-width: 761px){
+  .hero-grid{
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    grid-template-areas:"title visual" "sub visual";
+    grid-template-rows:auto 1fr;
+  }
+  .pos{margin-top:-.5rem}
+}
+/* Celular: empilhado (a revisar) */
+@media (max-width: 760px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "visual" "sub";grid-template-rows:none}
+  .pos{font-size:clamp(11px, 3.2vw, 15px)}
+}
+
+/* =====================================================================
+   Serifa mais legível: Libre Baskerville (a mesma das logos EVOLUI e CIK)
+   ===================================================================== */
+.hero-title,.t-h2,.change-mark,.objection-quote,.offer-price,.price-tag strong,.final-title,.last-word h2{font-weight:700;letter-spacing:-.01em}
+.hero-title{font-size:clamp(var(--s3), 3.5vw, var(--s4));line-height:1.15}
+.hero-title span{font-weight:400;font-style:italic;margin-top:.5em}
+.t-h2{font-size:clamp(var(--s2), 2.9vw, var(--s3));line-height:1.2}
+.change-mark{font-size:clamp(var(--s3), 3.8vw, var(--s4));line-height:1.05}
+.objection-quote,.final-title{font-size:clamp(var(--s2), 3.2vw, var(--s3));line-height:1.2}
+.offer-price{font-size:clamp(var(--s3), 4.6vw, var(--s4))}
+.last-word h2{font-size:clamp(var(--s3), 5vw, var(--s5));line-height:1.1}
+.pos-screen strong{font-size:1.45em}
+.guarantee-stamp{font-size:1.4rem}
+
+/* =====================================================================
+   "Como funciona": celular com uma pergunta do Termômetro
+   ===================================================================== */
+.closing-split{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:2.5rem clamp(2rem, 5vw, 4rem);align-items:center}
+.closing-copy{max-width:62ch}
+.phone{margin:0;justify-self:center;position:relative;font-size:clamp(12px, 1.15vw, 15px)}
+.phone::before{content:"";position:absolute;inset:-15% -20%;background:radial-gradient(closest-side, rgba(227,155,45,.22), transparent 72%);pointer-events:none}
+.phone-stage{position:relative;padding-left:4em}
+.phone-body{
+  position:relative;width:17em;padding:3em 1.4em 1.6em;border-radius:2.6em;
+  background:linear-gradient(180deg, #15120F, #0D0B09);
+  border:.55em solid #2B2622;
+  box-shadow:0 2.5em 4em -1.5em rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.06);
+  transform:rotate(4deg);
+}
+.phone-body::before{content:"";position:absolute;top:.7em;left:50%;width:5em;height:1.1em;transform:translateX(-50%);border-radius:1em;background:#2B2622}
+.ph-top{display:flex;justify-content:space-between;font-family:var(--f-body);font-size:.75em;color:#A1968A}
+.ph-bar{height:.4em;margin:.6em 0 1.4em;border-radius:1em;background:#26211D;overflow:hidden}
+.ph-bar i{display:block;height:100%;width:30%;border-radius:inherit;background:var(--cta);transition:width 1.2s cubic-bezier(.2,.8,.2,1) .5s}
+.phone .ph-q{margin:0 0 1.1em;font-family:var(--f-serif);font-weight:700;font-size:1.1em;line-height:1.35;color:#F5EEE4}
+.ph-opt{
+  display:flex;align-items:center;gap:.7em;margin-bottom:.6em;padding:.8em .9em;border-radius:.8em;
+  border:1px solid #2F2A25;font-family:var(--f-body);font-size:.85em;line-height:1.3;color:#D8CFC3;
+  transition:border-color .4s ease 1.3s, background-color .4s ease 1.3s, color .4s ease 1.3s;
+}
+.ph-radio{flex:none;width:1.1em;height:1.1em;border-radius:50%;border:2px solid #5A5149;transition:inherit}
+.ph-opt.is-on{border-color:#E39B2D;background:rgba(227,155,45,.10);color:#fff}
+.ph-opt.is-on .ph-radio{border-color:#E39B2D;background:radial-gradient(circle, #E39B2D 42%, transparent 48%)}
+.ph-btn{margin-top:1.2em;padding:.85em;border-radius:2em;text-align:center;font-family:var(--f-display);font-weight:700;font-size:.9em;color:var(--grafite);background:var(--cta)}
+.phone-timer{
+  position:absolute;left:0;top:-1.6em;z-index:2;display:flex;align-items:center;gap:.6em;
+  padding:.7em 1em;border-radius:1em;background:var(--marfim);color:var(--grafite);
+  box-shadow:0 1.2em 2em -1em rgba(0,0,0,.8);transform:rotate(-6deg);
+  transition:opacity .5s ease .9s, transform .6s cubic-bezier(.3,1.5,.5,1) .9s;
+}
+.phone-timer svg{width:1.6em;height:1.6em;color:#C8641C}
+.phone-timer span{display:flex;flex-direction:column;font-family:var(--f-body);font-size:.8em;line-height:1.25}
+.phone-timer b{font-size:1.15em}
+
+/* Animação: barra avança, a resposta é marcada e o selo aparece */
+html.motion .closing-split:not(.in) .ph-bar i{width:10%}
+html.motion .closing-split:not(.in) .ph-opt.is-on{border-color:#2F2A25;background:transparent;color:#D8CFC3}
+html.motion .closing-split:not(.in) .ph-opt.is-on .ph-radio{border-color:#5A5149;background:none}
+html.motion .closing-split:not(.in) .phone-timer{opacity:0;transform:rotate(-6deg) translateY(1em) scale(.9)}
+
+@media (max-width: 760px){
+  .closing-split{grid-template-columns:minmax(0,1fr)}
+  .phone{font-size:clamp(11px, 3vw, 14px)}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<!-- Ícones reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-ouro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4B850"/><stop offset="1" stop-color="#E08A1E"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-thermo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 14.76V4.5a2 2 0 0 0-4 0v10.26a4 4 0 1 0 4 0Z"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12.5l4.5 4.5L19 7.5"/>
+  </symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.3l2.8 2.8 5.6-5.8"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"/>
+  </symbol>
+  <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="5" width="7.5" height="14" rx="2"/><rect x="14" y="5" width="7.5" height="14" rx="2"/><path d="M12 3v2M12 9.5v5M12 19v2"/>
+  </symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="8.5" y="5.5" width="7" height="4" rx="1"/><path d="M9.5 13.5h.01M12 13.5h.01M14.5 13.5h.01M9.5 17h.01M12 17h.01M14.5 17h.01"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/>
+  </symbol>
+  <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6.5l5.5-2.5 7 2.5L21 4v13.5l-5.5 2.5-7-2.5L3 20z"/><path d="M8.5 4v13.5M15.5 6.5V20"/>
+  </symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <!-- Logo EVOLUI BRASIL, versão horizontal compacta do manual (Libre Baskerville Bold + Poppins Bold; marinho #2A4A8C, turquesa #1FC8B8, dourado #E3B341) -->
+    <a class="brand evolui" href="#topo" aria-label="EVOLUI BRASIL, início da página">
+      <span class="evolui-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="evolui-word" aria-hidden="true">
+        <span class="evolui-name">EVOLUI</span>
+        <span class="evolui-sub"><i></i>BRASIL</span>
+      </span>
+    </a>
+
+    <div class="partners">
+      <span class="partners-label">Uma iniciativa</span>
+      <div class="partners-logos">
+        <!-- Logo GRUPO CIK, versão do manual (Poppins Medium + Libre Baskerville Bold, dourado #E3B341) -->
+        <span class="logo-cik" role="img" aria-label="Grupo CIK"><span class="cik-grupo">GRUPO</span><span class="cik-name">CIK</span></span>
+        <span class="partners-plus" aria-hidden="true">+</span>
+        <!-- Logo VIETRI -->
+        <span class="logo-vietri" aria-label="Vietri Aesthetics">
+          <svg viewBox="0 0 24 28" aria-hidden="true">
+            <path d="M3 2 L12 26 M8.5 2 L12 12.5 M21 2 L12 26" fill="none" stroke="url(#g-ouro)" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>VIETRI</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <h1 class="hero-title" id="hero-title">
+        Sua clínica fatura, atende bem e está crescendo.
+        <span>Mas no final do mês, sobra menos do que deveria, e você não sabe exatamente por quê.</span>
+      </h1>
+
+      <!-- Ilustração do topo: maquininha imprimindo o comprovante com o imposto retido.
+           Para usar a foto de Rafael e Daia no lugar, troque esta <figure> por:
+           <figure class="hero-photo"><img src="rafael-daia.jpg" alt="Rafael e Daia, da Vietri Aesthetics"></figure> -->
+      <figure class="pos" aria-label="Ilustração: maquininha imprimindo um comprovante de R$ 1.000,00 em que o imposto é retido na hora da venda e o valor que cai na conta aparece desfocado">
+        <div class="pos-stage" aria-hidden="true">
+          <div class="pos-receipt">
+            <p class="r-head">Comprovante de venda</p>
+            <div class="r-row"><span>Procedimento</span><span>R$ 1.000,00</span></div>
+            <div class="r-row r-tax"><span>Imposto retido na hora</span><span>− <b class="r-blur">R$ 000,00</b></span></div>
+            <div class="r-row r-total"><span>Cai na sua conta</span><span><b class="r-blur">R$ 000,00</b></span></div>
+            <p class="r-foot">Split Payment a partir de 2027</p>
+            <span class="r-stamp">Retido</span>
+          </div>
+          <div class="pos-device">
+            <div class="pos-slot"></div>
+            <div class="pos-screen">
+              <span class="pos-ok"><i></i>Pagamento aprovado</span>
+              <strong>R$ 1.000,00</strong>
+            </div>
+            <div class="pos-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k-red"></i><i></i><i class="k-green"></i></div>
+          </div>
+        </div>
+        <figcaption>Em 2027, o imposto sai antes do dinheiro chegar na sua conta.</figcaption>
+      </figure>
+
+      <div class="hero-sub">
+        <p class="t-lead">Em menos de 3 minutos, nosso Termômetro de Risco Fiscal mapeia onde o dinheiro está escapando da sua clínica, antes que a Receita Federal ou a nova regra da maquininha façam isso por você.</p>
+        <p class="hero-intro">
+          <span class="hero-intro-icon" aria-hidden="true"><svg><use href="#i-thermo"/></svg></span>
+          <span><strong>O que é o Termômetro de Risco Fiscal?</strong> É um teste gratuito, com 10 perguntas simples sobre como a sua clínica recebe, paga e está organizada. Em menos de 3 minutos, ele mostra na tela onde o seu financeiro pode estar perdendo dinheiro ou correndo risco com a Receita. Sem cadastro e sem precisar entender de imposto.</span>
+        </p>
+        <div class="cta-block">
+          <a class="btn js-cta" id="hero-cta" href="#">
+            <svg aria-hidden="true"><use href="#i-thermo"/></svg>
+            Fazer meu Termômetro de Risco, é grátis
+          </a>
+          <p class="cta-note"><svg aria-hidden="true"><use href="#i-check-circle"/></svg>Sem cadastro. Sem compromisso. O resultado aparece na tela na hora.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHECK-UP (logo abaixo do topo) ============ -->
+  <section class="sec-checkup" aria-labelledby="checkup-q">
+    <div class="wrap">
+      <aside class="checkup" id="checkup" data-level="0" aria-labelledby="checkup-q">
+        <p class="checkup-q" id="checkup-q">Antes de qualquer diagnóstico, uma pergunta rápida: você se identifica com alguma dessas situações?</p>
+        <div class="checkup-body">
+          <ul class="checks">
+            <li><label class="check"><input type="checkbox"><span class="check-box"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Você repassa para suas parceiras pelo Pix e não emite nota separada para cada uma.</span></label></li>
+            <li><label class="check"><input type="checkbox"><span class="check-box"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Você usa a mesma conta bancária para a clínica e para despesas pessoais.</span></label></li>
+            <li><label class="check"><input type="checkbox"><span class="check-box"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>No fim do mês, você não sabe dizer quanto do que entrou virou lucro de verdade.</span></label></li>
+            <li><label class="check"><input type="checkbox"><span class="check-box"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Você já ouviu falar que a maquininha vai mudar em 2027, mas não sabe o que isso muda no seu caixa.</span></label></li>
+          </ul>
+          <div class="thermo" aria-hidden="true">
+            <div class="thermo-tube">
+              <div class="thermo-mercury"></div>
+              <div class="thermo-ticks"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="thermo-bulb"></div>
+          </div>
+        </div>
+        <p class="checkup-result" id="checkup-result" aria-live="polite">Se você marcou pelo menos um desses pontos, o diagnóstico foi feito para você.</p>
+        <div class="checkup-cta">
+          <a class="btn js-cta" href="#">
+            <svg aria-hidden="true"><use href="#i-thermo"/></svg>
+            Fazer meu Termômetro de Risco, é grátis
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ MUDANÇAS ============ -->
+  <section class="sec sec-white" aria-labelledby="mudancas-title">
+    <div class="wrap">
+      <div class="sec-head sec-head-split">
+        <h2 class="t-h2" id="mudancas-title">Três coisas estão mudando no mercado de estética, e as três afetam diretamente o que sobra no seu caixa</h2>
+
+        <figure class="drain" aria-label="Ilustração: três mudanças diminuindo o que sobra do caixa da clínica">
+          <div class="drain-row">
+            <span class="drain-label">O que entra no caixa</span>
+            <div class="drain-bar drain-bar-full" aria-hidden="true"></div>
+          </div>
+          <div class="drain-row">
+            <span class="drain-label">O que sobra no fim do mês</span>
+            <div class="drain-bar" aria-hidden="true">
+              <span class="drain-keep"></span>
+              <span class="drain-seg k1"></span>
+              <span class="drain-seg k2"></span>
+              <span class="drain-seg k3"></span>
+            </div>
+          </div>
+          <ul class="drain-legend">
+            <li><i class="key k1"></i>Imposto retido na maquininha</li>
+            <li><i class="key k2"></i>Cruzamento do Receita Saúde</li>
+            <li><i class="key k3"></i>Imposto pago a mais</li>
+          </ul>
+        </figure>
+      </div>
+
+      <div class="changes">
+        <article class="change">
+          <p class="change-mark">2027<small><i class="key k1"></i>Split Payment na maquininha</small></p>
+          <div class="change-body">
+            <h3 class="t-h3">A maquininha vai mudar em 2027</h3>
+            <p>A partir de 2027, o banco retém o imposto automaticamente no momento em que sua cliente paga, antes do dinheiro chegar na sua conta.</p>
+            <p>Se hoje você usa os 30 a 45 dias entre receber e pagar o imposto para girar o caixa da clínica, esse prazo acaba.</p>
+            <p class="change-take">Clínicas que ajustarem a precificação antes saem na frente. As que não ajustarem vão sentir no caixa.</p>
+          </div>
+        </article>
+
+        <article class="change">
+          <p class="change-mark">Receita Saúde<small><i class="key k2"></i>O sistema de recibos da Receita Federal</small></p>
+          <div class="change-body">
+            <h3 class="t-h3">A Receita já compara o que suas clientes pagam com o que você declara</h3>
+            <p>Com o Receita Saúde, os recibos de atendimentos de saúde passam a ser emitidos direto no sistema da Receita Federal. Esses valores aparecem na declaração de Imposto de Renda das suas clientes, e a Receita confere se eles batem com o que você declarou ter recebido.</p>
+            <p>Se você atende no CPF e recebe pelo CNPJ (ou mistura as duas contas), esse cruzamento pode gerar uma notificação sem aviso.</p>
+            <p class="change-take">Não é punição. É prevenção. Mas ela precisa acontecer antes da notificação, não depois.</p>
+          </div>
+        </article>
+
+        <article class="change">
+          <p class="change-mark">Todo mês<small><i class="key k3"></i>Imposto pago acima do necessário</small></p>
+          <div class="change-body">
+            <h3 class="t-h3">Sua clínica pode estar pagando mais imposto do que deveria, todo mês</h3>
+            <p>Dependendo de como sua clínica está registrada e de como você se paga (e paga suas parceiras), pode haver uma diferença significativa entre o imposto que você paga hoje e o mínimo que você precisaria pagar.</p>
+            <p>Isso não é fraude nem irregularidade. É uma questão de configuração, e a maioria dos profissionais nunca recebeu essa análise porque ninguém perguntou.</p>
+            <p class="change-take">O Termômetro identifica se a sua clínica está nesse perfil, independente do seu regime.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="closing">
+        <p>Nenhum desses três pontos exige que você vire especialista em tributos.</p>
+        <p>Exige apenas que você saiba onde a sua clínica está antes que esses cenários cheguem sem avisar.</p>
+        <div class="cta-block">
+          <a class="btn js-cta" href="#">
+            <svg aria-hidden="true"><use href="#i-thermo"/></svg>
+            Quero saber onde minha clínica está agora
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DORES ============ -->
+  <section class="sec" aria-labelledby="dores-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="t-h2" id="dores-title">Reconhece alguma dessas situações?</h2>
+      </div>
+
+      <div class="slips">
+        <div class="slip-wrap">
+          <article class="slip">
+            <h3 class="t-h3">A mudança que chega em 2027 e ninguém está precificando</h3>
+            <p>A partir de 2027, o imposto vai ser retido automaticamente no momento em que sua cliente pagar, antes do dinheiro entrar na sua conta.</p>
+            <p>Se hoje você usa esses dias entre receber e pagar o imposto para girar o caixa da clínica, esse prazo some de uma hora pra outra.</p>
+            <p class="slip-punch">Clínicas que não ajustarem a tabela de preços antes vão sentir esse rombo direto na margem.</p>
+          </article>
+        </div>
+
+        <div class="slip-wrap">
+          <article class="slip">
+            <h3 class="t-h3">A conta que mistura tudo</h3>
+            <p>Você recebe o pagamento de uma cliente, paga a fornecedora do produto, e ainda usa a mesma conta para uma compra pessoal, tudo no mesmo dia.</p>
+            <p>Parece organizado porque o saldo está positivo. Mas quando chega a hora de entender o que é lucro real da clínica e o que é gasto seu, ninguém consegue separar.</p>
+            <p class="slip-punch">E a Receita Federal consegue.</p>
+          </article>
+        </div>
+
+        <div class="slip-wrap">
+          <article class="slip">
+            <h3 class="t-h3">A pergunta que você nunca fez</h3>
+            <p>Qual foi a alíquota de imposto que sua clínica pagou no mês passado?</p>
+            <p>Se você precisou pensar mais de 5 segundos, ou se a resposta foi "não sei, o contador cuida disso", você não está sozinha.</p>
+            <p class="slip-punch">O problema não é ter contador. É que a maioria dos profissionais nunca soube que podia estar pagando menos, porque ninguém apresentou os números lado a lado.</p>
+          </article>
+        </div>
+
+        <div class="slip-wrap">
+          <article class="slip">
+            <h3 class="t-h3">O Pix que virou imposto invisível</h3>
+            <p>Sua parceira atendeu hoje. Você passou o Pix pra ela no fim do dia, como sempre. Rápido, prático, sem burocracia.</p>
+            <p>O problema é que, dependendo de como esse repasse é feito, você pode estar pagando imposto sobre um valor que nem ficou com você, e sua parceira pode estar com uma irregularidade no CPF dela sem saber.</p>
+            <p class="slip-punch">Ninguém avisou. Ninguém perguntou.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="closing closing-spot">
+        <p><mark class="hl">Se alguma dessas situações parece familiar, não é coincidência:</mark> <mark class="hl hl-2">é o perfil mais comum entre clínicas de estética que faturam bem mas não conseguem explicar por que sobra pouco no final do mês.</mark></p>
+        <p>O Termômetro foi desenhado exatamente pra mapear quais desses pontos estão ativos na sua clínica, em 3 minutos, sem planilha e sem precisar entender de imposto.</p>
+        <div class="cta-block">
+          <a class="btn js-cta" href="#">
+            <svg aria-hidden="true"><use href="#i-thermo"/></svg>
+            Quero fazer meu Termômetro agora, é grátis
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMO FUNCIONA ============ -->
+  <section class="sec" aria-labelledby="como-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="t-h2" id="como-title">Como funciona: do clique ao diagnóstico</h2>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step-node" aria-hidden="true"><span>1</span></div>
+          <p class="step-label">Passo 1</p>
+          <h3 class="t-h3">Responda 10 perguntas sobre a sua clínica</h3>
+          <p>Nenhuma pergunta técnica. Nenhuma planilha. Nenhum documento para abrir.</p>
+          <p>São perguntas sobre como você recebe, como paga suas parceiras e como sua clínica está registrada: coisas que você já sabe de cabeça.</p>
+          <p><strong>Leva menos de 3 minutos.</strong></p>
+        </li>
+        <li class="step">
+          <div class="step-node" aria-hidden="true"><span>2</span></div>
+          <p class="step-label">Passo 2</p>
+          <h3 class="t-h3">Veja sua pontuação de risco na tela, na hora</h3>
+          <p>Assim que você terminar, o sistema exibe seu Termômetro de Risco Fiscal com uma pontuação e os pontos de atenção identificados nas suas respostas.</p>
+          <p>Você já sai com uma leitura real sobre onde sua clínica está, antes de qualquer pagamento. <strong>O Termômetro é 100% gratuito. Nenhum cartão solicitado.</strong></p>
+        </li>
+        <li class="step">
+          <div class="step-node" aria-hidden="true"><span>3</span></div>
+          <p class="step-label">Passo 3</p>
+          <h3 class="t-h3">Desbloqueie o Raio-X completo para ir mais a fundo</h3>
+          <p>O Termômetro vai identificar os principais pontos de atenção, mas ele é uma leitura de superfície. O Raio-X vai além: aprofunda cada ponto encontrado e revela camadas que o Termômetro não alcança: situações que muitos donos de clínica nunca souberam que existiam.</p>
+          <p>Você recebe o plano completo: cálculo de economia real e mapa de adequação, tudo organizado de forma prática.</p>
+          <p>O melhor empreendedor é aquele que está por dentro do seu negócio em todos os aspectos, e o Raio-X foi feito pra isso: simples, direto.</p>
+          <div class="price-tag"><strong>R$ 47,80</strong>Tudo por R$ 47,80: uma vez, sem mensalidade, sem surpresa.</div>
+        </li>
+      </ol>
+
+      <div class="closing closing-split">
+        <div class="closing-copy">
+          <p>Você não precisa entender de imposto para fazer o Termômetro.</p>
+          <p>Precisa apenas de 3 minutos e das respostas que já estão na sua cabeça.</p>
+          <div class="cta-block">
+            <a class="btn js-cta" href="#">
+              <svg aria-hidden="true"><use href="#i-thermo"/></svg>
+              Começar agora, é grátis
+            </a>
+          </div>
+        </div>
+
+        <!-- Ilustração: celular com uma pergunta do Termômetro -->
+        <figure class="phone" aria-label="Ilustração: celular mostrando uma pergunta do Termômetro, com barra de progresso e opções de resposta, e um selo de menos de 3 minutos">
+          <div class="phone-stage" aria-hidden="true">
+            <div class="phone-body">
+              <div class="ph-top"><span>Pergunta 3 de 10</span><span>30%</span></div>
+              <div class="ph-bar"><i></i></div>
+              <p class="ph-q">Como você repassa o valor para suas parceiras?</p>
+              <div class="ph-opt is-on"><span class="ph-radio"></span>Pix, sem nota separada</div>
+              <div class="ph-opt"><span class="ph-radio"></span>Com nota fiscal para cada uma</div>
+              <div class="ph-opt"><span class="ph-radio"></span>Não trabalho com parceiras</div>
+              <div class="ph-btn">Continuar</div>
+            </div>
+            <div class="phone-timer"><svg><use href="#i-clock"/></svg><span><b>Menos de 3 min</b>sem planilha</span></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OBJEÇÃO ============ -->
+  <section class="sec sec-white" aria-labelledby="contador-title">
+    <div class="wrap objection">
+      <h2 class="objection-quote" id="contador-title">Mas eu já tenho contador...</h2>
+      <div class="objection-answer">
+        <p>Ótimo! E você vai continuar precisando dele.</p>
+        <p>O Termômetro não substitui o contador. Ele faz algo diferente: mostra quais perguntas você precisa fazer na próxima reunião com ele.</p>
+        <p>A maioria dos contadores entrega o que você pede. O problema é que ninguém ensinou você a pedir as coisas certas.</p>
+        <p>Clínicas que crescem e sobram dinheiro no final do mês não têm contadores melhores. Têm donos que entendem o suficiente para cobrar as análises certas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RAIO-X ============ -->
+  <section class="sec sec-xray" aria-labelledby="raiox-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="t-h2" id="raiox-title">O que está dentro do Raio-X Tributário</h2>
+        <p>Não é um curso. Não é uma mentoria. É um dossiê prático gerado a partir das suas respostas, com os pontos que mais impactam o caixa da sua clínica.</p>
+      </div>
+
+      <div class="xray-grid">
+        <article class="xray-item">
+          <div class="xray-icon" aria-hidden="true"><svg><use href="#i-search"/></svg></div>
+          <div>
+            <h3 class="t-h3">Quanto sua clínica está pagando a mais e quanto pode recuperar</h3>
+            <p>Cálculo baseado no seu perfil real: se houver margem para reduzir a alíquota ou adequar seu enquadramento, o Raio-X mostra o número exato, não uma estimativa genérica.</p>
+          </div>
+        </article>
+        <article class="xray-item">
+          <div class="xray-icon" aria-hidden="true"><svg><use href="#i-split"/></svg></div>
+          <div>
+            <h3 class="t-h3">Mapa de separação CPF × CNPJ</h3>
+            <p>Se você ainda mistura contas pessoais com as da clínica, o Raio-X entrega o passo a passo para separar, sem precisar fechar e reabrir empresa, sem burocracia desnecessária.</p>
+          </div>
+        </article>
+        <article class="xray-item">
+          <div class="xray-icon" aria-hidden="true"><svg><use href="#i-card"/></svg></div>
+          <div>
+            <h3 class="t-h3">O que muda no seu caixa com o Split Payment e como se preparar</h3>
+            <p>Modelagem prática de como a retenção automática do imposto na maquininha afeta a sua margem a partir de 2027, com o que ajustar na precificação antes que o impacto chegue.</p>
+          </div>
+        </article>
+        <article class="xray-item">
+          <div class="xray-icon" aria-hidden="true"><svg><use href="#i-shield"/></svg></div>
+          <div>
+            <h3 class="t-h3">Como se blindar antes do cruzamento de dados</h3>
+            <p>O Raio-X identifica se o seu perfil tem risco de cruzamento entre CPF e CNPJ no app Receita Saúde, e o que fazer para regularizar antes de qualquer notificação.</p>
+          </div>
+        </article>
+        <article class="xray-item">
+          <div class="xray-icon" aria-hidden="true"><svg><use href="#i-route"/></svg></div>
+          <div>
+            <h3 class="t-h3">O que esperar dos próximos anos, sem alarmismo</h3>
+            <p>Uma visão clara de como a Reforma Tributária afeta clínicas como a sua até 2033, para você tomar decisões hoje com base no que vem pela frente, não ser surpreendida no meio do caminho.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="xray-after">
+        <div class="xray-copy">
+          <p>Tudo isso gerado a partir das suas respostas: específico para o seu perfil e momento, não um material genérico que serve para qualquer negócio.</p>
+          <div class="profiles">
+            <p class="profile"><strong>Tem clínica com CNPJ, parceiras e maquininha?</strong> O Raio-X foi feito para você.</p>
+            <p class="profile"><strong>Atua como autônomo no CPF, sem clínica própria?</strong> O Raio-X também.</p>
+          </div>
+          <p>O diagnóstico se adapta ao seu perfil, porque as dores são parecidas, mas os caminhos são diferentes.</p>
+        </div>
+        <div class="offer">
+          <p class="offer-price">R$ 47,80</p>
+          <p class="offer-terms">Uma vez. Sem mensalidade.</p>
+          <p class="offer-note">(Você desbloqueia diretamente na tela, logo após o Termômetro.)</p>
+          <a class="btn js-cta" href="#">
+            <svg aria-hidden="true"><use href="#i-thermo"/></svg>
+            Começar pelo Termômetro grátis
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUEM ESTÁ POR TRÁS ============ -->
+  <section class="sec" aria-labelledby="quem-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="t-h2" id="quem-title">Quem está por trás do Raio-X Tributário</h2>
+      </div>
+
+      <!-- Pilar 1: Quem indica -->
+      <div class="pillar">
+        <figure class="pillar-photo">
+          <!-- Troque o bloco .ph pela foto do casal: <img src="rafael-daia.jpg" alt="Rafael e Daia"> -->
+          <span class="ph" aria-hidden="true">R&amp;D</span>
+          <figcaption>@vietriaesthetics</figcaption>
+        </figure>
+        <div class="pillar-text">
+          <h3 class="t-h3">Quem indica: Rafael e Daia</h3>
+          <p>O Termômetro e o Raio-X Tributário chegaram até você através de Rafael e Daia, referências no setor de estética com uma comunidade de profissionais que confiam no conteúdo que eles recomendam.</p>
+          <p>Eles não indicam qualquer coisa. Indicam o que testaram e acreditam que faz diferença real para quem trabalha nessa área.</p>
+        </div>
+      </div>
+
+      <!-- Pilar 2: Especialista. ESPAÇO RESERVADO: remova o atributo "hidden" quando Itamar estiver pronto para aparecer e preencha nome, foto e CRC. -->
+      <div class="pillar" hidden>
+        <figure class="pillar-photo">
+          <!-- <img src="especialista.jpg" alt="[Nome completo], contador"> -->
+          <span class="ph" aria-hidden="true">CRC</span>
+          <figcaption>CRC [número]</figcaption>
+        </figure>
+        <div class="pillar-text">
+          <h3 class="t-h3">O especialista por trás do conteúdo</h3>
+          <p>[Nome completo] é contador especialista em tributação para clínicas e profissionais do setor de estética e saúde. Todo o conteúdo do Raio-X foi estruturado e validado por ele, e é ele quem responde, com nome e registro, pelo que está aqui.</p>
+        </div>
+      </div>
+
+      <!-- Pilar 3: O que garante o conteúdo -->
+      <div class="pillar" style="align-items:start">
+        <div>
+          <h3 class="t-h3" style="font-size:1.5rem;margin-bottom:1rem">O que garante o conteúdo</h3>
+          <p>O Raio-X não é opinião. É construído sobre legislação real:</p>
+        </div>
+        <div>
+          <ul class="laws">
+            <li class="law"><b>Lei Complementar nº 214/2025</b><span>Reforma Tributária e Split Payment</span></li>
+            <li class="law"><b>Lei nº 13.352/2016</b><span>Lei do Salão Parceiro</span></li>
+            <li class="law"><b>Emenda Constitucional nº 132/2023</b><span>Cronograma da transição tributária</span></li>
+            <li class="law"><b>Solução COSIT nº 127/2019</b><span>Regras de repasse entre parceiros</span></li>
+          </ul>
+          <div class="seal">
+            <div class="seal-badge" aria-hidden="true"><svg><use href="#i-check"/></svg></div>
+            <div>
+              <strong>100% dentro da lei</strong>
+              <p>Nenhuma orientação aqui envolve sonegação ou evasão fiscal. O Raio-X mostra como pagar menos usando o que a legislação já permite, e que a maioria dos profissionais simplesmente não conhece.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Depoimentos. ESPAÇO RESERVADO: remova "hidden" após o piloto e inclua 3 a 5 depoimentos com nome, especialidade e cidade. -->
+      <div class="testimonials" hidden>
+        <figure class="testimonial">
+          <blockquote>"[Depoimento]"</blockquote>
+          <figcaption>Nome, Biomédica Esteta, São Paulo</figcaption>
+        </figure>
+        <figure class="testimonial">
+          <blockquote>"[Depoimento]"</blockquote>
+          <figcaption>Nome, Especialidade, Cidade</figcaption>
+        </figure>
+        <figure class="testimonial">
+          <blockquote>"[Depoimento]"</blockquote>
+          <figcaption>Nome, Especialidade, Cidade</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FECHAMENTO ============ -->
+  <section class="sec" aria-labelledby="final-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="final-panel">
+        <div class="final-copy">
+          <h2 class="final-title" id="final-title">Você chegou até aqui por algum motivo.</h2>
+          <p>Talvez seja aquela sensação de que algo no financeiro da sua clínica não está completamente certo, mas você nunca parou para verificar.</p>
+          <p>O Termômetro é o primeiro passo. Gratuito, sem compromisso, resultado na hora. Se quiser ir mais fundo, o Raio-X está lá por R$ 47,80.</p>
+          <p class="final-either">Ou você sai daqui sabendo onde está, ou sai igual entrou.</p>
+        </div>
+        <div class="receive">
+          <h3>O que você recebe</h3>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-thermo"/></svg><span><b>Termômetro de Risco Fiscal</b>: grátis</span></li>
+            <li><svg aria-hidden="true"><use href="#i-doc"/></svg><span><b>Raio-X Tributário completo</b>: R$ 47,80 (desbloqueado na tela, se quiser)</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span>Sem mensalidade. Sem cadastro obrigatório. Sem letra miúda.</span></li>
+          </ul>
+          <a class="btn js-cta" id="final-cta" href="#">
+            <svg aria-hidden="true"><use href="#i-thermo"/></svg>
+            Começar meu Termômetro agora, é grátis
+          </a>
+        </div>
+      </div>
+
+      <div class="urgency">
+        <div class="urgency-icon" aria-hidden="true"><svg><use href="#i-clock"/></svg></div>
+        <div>
+          <p class="urgency-title">Cada mês sem olhar para isso é dinheiro saindo do seu caixa.</p>
+          <ul class="urgency-list">
+            <li><i class="key k3"></i><span><b>Imposto pago a mais</b> sai da sua conta todo mês, sem ninguém perceber.</span></li>
+            <li><i class="key k2"></i><span><b>O cruzamento do Receita Saúde</b> entre o que suas clientes declaram e o que você declara já está valendo.</span></li>
+            <li><i class="key k4"></i><span><b>A conta misturada e o Pix sem nota</b> acumulam risco a cada repasse.</span></li>
+            <li><i class="key k1"></i><span><b>Em 2027, a maquininha</b> passa a reter o imposto antes do dinheiro chegar.</span></li>
+          </ul>
+          <p class="urgency-end">Clínicas que entenderem o próprio perfil antes saem na frente. As que esperarem vão descobrir o impacto quando já não der para ajustar a tempo.</p>
+        </div>
+      </div>
+
+      <div class="guarantee">
+        <div class="guarantee-stamp" aria-hidden="true"><span>7<small>dias</small></span></div>
+        <p><strong>Garantia de 7 dias.</strong> Se você sentir que o Raio-X não valeu o investimento, basta pedir o reembolso. Sem burocracia, sem pergunta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="last-word" aria-labelledby="last-title">
+    <div class="wrap">
+      <h2 id="last-title">Três minutos. Uma decisão.</h2>
+      <p>Seu negócio merece alguém que entende os próprios números.</p>
+      <a class="btn js-cta" href="#">
+        <svg aria-hidden="true"><use href="#i-thermo"/></svg>
+        Começar meu Termômetro agora, é grátis
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>EVOLUI BRASIL. Uma iniciativa Grupo CIK + Vietri Aesthetics</span>
+    <span>Termômetro de Risco Fiscal e Raio-X Tributário</span>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+  <a class="btn js-cta" href="#" tabindex="-1">
+    <svg aria-hidden="true"><use href="#i-thermo"/></svg>
+    Fazer meu Termômetro, é grátis
+  </a>
+</div>
+
+<script>
+/* ===== Configuração: link do quiz (Termômetro) ===== */
+// Link do quiz (Termômetro). Caminho relativo: o quiz está na pasta acima desta landing page.
+// No computador (pasta landing-page) o quiz é "../raio-x-estetica ALT.html" (%20 = espaço).
+// No site publicado (pasta site/), o quiz fica ao lado com o nome "termometro.html".
+var QUIZ_URL = location.pathname.indexOf("/landing-page/") > -1
+  ? "../raio-x-estetica%20ALT.html"
+  : "termometro.html";
+
+(function(){
+  // Aponta todos os CTAs para o quiz
+  document.querySelectorAll(".js-cta").forEach(function(a){ a.setAttribute("href", QUIZ_URL); });
+
+  // Termômetro interativo do hero
+  var card = document.getElementById("checkup");
+  var boxes = card.querySelectorAll('input[type="checkbox"]');
+  var result = document.getElementById("checkup-result");
+  var colors = ["#3E8A57", "#E3A12F", "#D9761E", "#C8541F", "#B53A2A"];
+  var base = "Se você marcou pelo menos um desses pontos, o diagnóstico foi feito para você.";
+
+  function render(level){
+    card.style.setProperty("--level", level);
+    card.style.setProperty("--hot", colors[level]);
+    card.dataset.level = level;
+    result.innerHTML = level === 0
+      ? base
+      : "<strong>Você marcou " + level + " de 4.</strong> " + base;
+  }
+  function count(){ var n = 0; boxes.forEach(function(b){ if (b.checked) n++; }); return n; }
+  boxes.forEach(function(b){ b.addEventListener("change", function(){ render(count()); }); });
+  render(count());
+
+  // CTA fixo no celular: aparece depois do hero, some perto do CTA final
+  var sticky = document.getElementById("sticky-cta");
+  var heroCta = document.getElementById("hero-cta");
+  var finalCta = document.getElementById("final-cta");
+  if ("IntersectionObserver" in window && sticky && heroCta){
+    var heroGone = false, finalSeen = false;
+    var update = function(){
+      var show = heroGone && !finalSeen;
+      sticky.classList.toggle("is-visible", show);
+      sticky.setAttribute("aria-hidden", show ? "false" : "true");
+    };
+    new IntersectionObserver(function(e){
+      heroGone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; update();
+    }).observe(heroCta);
+    new IntersectionObserver(function(e){ finalSeen = e[0].isIntersecting; update(); }).observe(finalCta);
+  }
+
+  /* ===== Motion ===== */
+  var motion = document.documentElement.classList.contains("motion") && "IntersectionObserver" in window;
+  if (!motion) return;
+
+  // Termômetro "calibra" uma vez ao abrir a página: sobe até o topo e volta
+  var touched = false;
+  boxes.forEach(function(b){ b.addEventListener("change", function(){ touched = true; }); });
+  setTimeout(function(){
+    if (touched) return;
+    card.style.setProperty("--level", 4);
+    card.style.setProperty("--hot", colors[4]);
+    setTimeout(function(){ if (!touched) render(count()); }, 850);
+  }, 1100);
+
+  // Revelação ao rolar, com pequeno escalonamento dentro de cada grupo
+  var groups = [
+    [".sec-head", 0], [".change", 0], [".closing", 0],
+    [".slips > .slip-wrap", 2], [".steps > .step", 3], [".xray-grid > .xray-item", 2],
+    [".xray-copy", 0], [".offer", 0], [".objection-quote", 0], [".objection-answer", 0],
+    [".pillar:not([hidden])", 0], [".final-panel", 0], [".urgency", 0], [".guarantee", 0], [".last-word .wrap", 0]
+  ];
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+
+  groups.forEach(function(g){
+    document.querySelectorAll(g[0]).forEach(function(el, i){
+      el.classList.add("rv");
+      if (g[1]) el.style.setProperty("--d", (i % g[1]) * 0.12 + "s");
+      io.observe(el);
+    });
+  });
+
+  // Garantia: em rolagens muito rápidas, nada fica escondido acima da tela
+  var pending = false;
+  window.addEventListener("scroll", function(){
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function(){
+      pending = false;
+      document.querySelectorAll(".rv:not(.in), .steps:not(.in), .drain:not(.in)").forEach(function(el){
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.92){ el.classList.add("in"); io.unobserve(el); }
+      });
+    });
+  }, { passive: true });
+
+  // Linha do passo a passo e varredura do Raio-X
+  var once = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      if (en.target.classList.contains("sec-xray")) en.target.style.setProperty("--scan-h", (en.target.offsetHeight + 40) + "px");
+      en.target.classList.add("in");
+      once.unobserve(en.target);
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll(".steps, .sec-xray, .drain").forEach(function(el){ once.observe(el); });
+
+  // Preço sobe de 0 até R$ 47,80 quando aparece
+  var prices = document.querySelectorAll(".offer-price, .price-tag strong");
+  var priceIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      priceIO.unobserve(en.target);
+      var el = en.target, target = 47.8, dur = 1100, t0 = null;
+      function tick(t){
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = "R$ " + (target * eased).toFixed(2).replace(".", ",");
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+  prices.forEach(function(el){ priceIO.observe(el); });
+})();
+</script>
+</body>
+</html>
