@@ -975,6 +975,15 @@ html.motion .closing-split:not(.in) .phone-timer{opacity:0;transform:rotate(-6de
   .phone{font-size:clamp(11px, 3vw, 14px)}
 }
 
+/* Link discreto de compra direta, abaixo do botão do cartão de preço */
+.offer-direct{
+  display:block;margin-top:1rem;text-align:center;
+  font-family:var(--f-body);font-size:var(--s-1);font-weight:600;
+  color:#5A4B3C;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;
+}
+.offer-direct:hover{color:var(--grafite)}
+.offer-direct:focus-visible{outline:2px solid var(--grafite);outline-offset:3px;border-radius:2px}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;scroll-behavior:auto !important}
 }
@@ -1405,6 +1414,8 @@ html.motion .closing-split:not(.in) .phone-timer{opacity:0;transform:rotate(-6de
             <svg aria-hidden="true"><use href="#i-thermo"/></svg>
             Começar pelo Termômetro grátis
           </a>
+          <!-- Compra direta (Kiwify), discreta como link -->
+          <a class="offer-direct" href="https://pay.kiwify.com.br/3rFmub9">Comprar direto meu Raio-X</a>
         </div>
       </div>
     </div>
